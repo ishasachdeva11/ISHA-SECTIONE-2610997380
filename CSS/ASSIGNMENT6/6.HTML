@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ERA Luxe Shopping Store</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="6.CSS">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+
+        <h1>ERA <span>LUXE</span></h1>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Categories</a>
+            <a href="#">Offers</a>
+            <a href="#">Contact</a>
+        </div>
+
+    </div>
+
+
+    <!-- Welcome Banner -->
+    <div class="hero">
+
+        <div class="hero-text">
+            <p class="tagline">YOUR STYLE, YOUR CHOICE</p>
+
+            <h2>Shopping Made Beautiful!</h2>
+
+            <p>
+                Explore exclusive collections, discover your
+                favourite products and enjoy exciting offers
+                with every purchase.
+            </p>
+
+            <a href="#categories" class="shop-btn">
+                Explore Collection →
+            </a>
+        </div>
+
+        <div class="hero-icon">
+            🛍️
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="main-container">
+
+        <!-- Product Categories -->
+        <div class="categories" id="categories">
+
+            <div class="section-heading">
+                <h2>Explore Categories</h2>
+                <p>Find something special for yourself</p>
+            </div>
+
+            <div class="category-grid">
+
+                <div class="category-card">
+                    <div class="category-icon">💻</div>
+                    <h3>Electronics</h3>
+                    <p>Smartphones, laptops and gadgets.</p>
+                    <a href="#">Explore →</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">👗</div>
+                    <h3>Fashion</h3>
+                    <p>Trendy outfits and stylish clothing.</p>
+                    <a href="#">Explore →</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🏠</div>
+                    <h3>Home Decor</h3>
+                    <p>Beautiful essentials for your home.</p>
+                    <a href="#">Explore →</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">⌚</div>
+                    <h3>Accessories</h3>
+                    <p>Watches, bags and lifestyle products.</p>
+                    <a href="#">Explore →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Billing Section -->
+        <div class="billing-section">
+
+            <div class="billing-card">
+
+                <div class="billing-icon">🧾</div>
+
+                <p class="small-heading">QUICK & EASY CHECKOUT</p>
+
+                <h2>Smart Billing Portal</h2>
+
+                <p class="billing-description">
+                    Generate your shopping bill instantly
+                    and calculate your exclusive membership
+                    discounts.
+                </p>
+
+                <button type="button" id="billBtn">
+                    Generate My Bill →
+                </button>
+
+                <div class="offer-box">
+
+                    <h3>✨ Special Offers</h3>
+
+                    <div class="offer-row">
+                        <span>Premium Members</span>
+                        <strong>20% OFF</strong>
+                    </div>
+
+                    <div class="offer-row">
+                        <span>Regular Members</span>
+                        <strong>10% OFF</strong>
+                    </div>
+
+                    <div class="offer-row">
+                        <span>Minimum Purchase</span>
+                        <strong>₹2000</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bottom Banner -->
+    <div class="bottom-banner">
+
+        <h2>A Little Shopping, A Lot of Happiness!</h2>
+
+        <p>Discover more. Shop better. Save smarter.</p>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+
+        <h2>LAVENDER <span>LUXE</span></h2>
+
+        <p>Your Shopping Destination</p>
+
+        <p>© 2026 Lavender Luxe | All Rights Reserved</p>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        document.getElementById("billBtn").addEventListener("click", function() {
+
+            // 1. Variables
+
+            let customerFullName = prompt("Enter customer name:");
+
+            if (customerFullName === null || customerFullName.trim() === "") {
+                alert("Please enter a valid customer name.");
+                return;
+            }
+
+            let purchaseInput = prompt("Enter purchase amount:");
+
+            if (purchaseInput === null || purchaseInput.trim() === "") {
+                alert("Please enter purchase amount.");
+                return;
+            }
+
+            let purchaseTotal = Number(purchaseInput);
+
+            if (!Number.isFinite(purchaseTotal) || purchaseTotal < 0) {
+                alert("Enter a valid positive amount.");
+                return;
+            }
+
+            let isPremiumMember = confirm("Are you a premium member?");
+
+            let discountValue = 0;
+            let finalBillAmount = 0;
+
+
+            // 2. JavaScript Data Types
+
+            let sampleNumber = 2500;
+            let sampleString = "Lavender Luxe";
+            let sampleBoolean = true;
+            let sampleNull = null;
+            let sampleUndefined;
+
+            let sampleObject = {
+                product: "Smart Watch",
+                price: 3500
+            };
+
+            let sampleArray = ["Laptop", "Watch", "Headphones"];
+
+            console.log(sampleNumber);
+            console.log(sampleString);
+            console.log(sampleBoolean);
+            console.log(sampleNull);
+            console.log(sampleUndefined);
+            console.log(sampleObject);
+            console.log(sampleArray);
+
+
+            // 5. Ternary and Logical Operators
+
+            let discountRate = purchaseTotal >= 2000
+                ? (isPremiumMember && purchaseTotal >= 2000 ? 20 : 10)
+                : 0;
+
+
+            // Arithmetic Operators
+
+            discountValue = purchaseTotal * discountRate / 100;
+
+
+            // 6. Assignment Operators
+
+            discountValue += 0;
+
+            finalBillAmount = purchaseTotal;
+
+            finalBillAmount -= discountValue;
+
+
+            // 7. Comparison Operator
+
+            let isEligible = purchaseTotal >= 2000;
+
+
+            // 8. Logical Operator
+
+            let premiumDiscountEligible =
+                isPremiumMember && purchaseTotal >= 2000;
+
+            console.log("Purchase Eligible:", isEligible);
+
+            console.log("Premium Discount Eligible:", premiumDiscountEligible);
+
+
+            // 10. Final Billing Summary
+
+            alert(
+                "LAVENDER LUXE - BILL SUMMARY\n\n" +
+                "Customer Name: " + customerFullName +
+                "\nPurchase Amount: ₹" + purchaseTotal.toFixed(2) +
+                "\nMembership: " + (isPremiumMember ? "Premium" : "Regular") +
+                "\nDiscount Rate: " + discountRate + "%" +
+                "\nDiscount Amount: ₹" + discountValue.toFixed(2) +
+                "\nFinal Payable Amount: ₹" + finalBillAmount.toFixed(2)
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>

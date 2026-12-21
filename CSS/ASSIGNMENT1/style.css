@@ -1,0 +1,21 @@
+p{
+  color: darkgreen;
+}
+.highlight{
+  color: blue;
+}
+.highlight2{
+  color: red;
+}
+.event{
+  background-color: lightyellow;
+}
+#heading{
+  background-color: lightblue;
+}
+*{
+  color: darkgray;
+}
+h1,p{
+  background-color: lightgray;
+}

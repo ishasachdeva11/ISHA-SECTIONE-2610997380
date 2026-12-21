@@ -1,0 +1,40 @@
+h1{
+    font-family: Arial;
+    font-size: 30px;
+    color: darkblue;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+h2{
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+p{
+    font-family: georgia;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: left;
+}
+#email{
+    text-decoration: underline;
+}
+#d{
+    text-align: center;
+    text-transform: capitalize;
+    color: darkgreen;
+}
+.ok{
+    border: 2px solid black;
+    margin:20px;
+    padding: 25px;
+}
+.intro{
+    border: 1px dashed gray;
+    padding: 15px;
+    margin-top: 10px;
+}
+#email{
+  color:crimson;
+  text-decoration:pink wavy underline;
+}

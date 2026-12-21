@@ -1,0 +1,235 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #faf7ff;
+    color: #453653;
+}
+
+/* Header */
+.portfolio-header {
+    background-color: #4b3869;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.portfolio-logo {
+    color: #EADCF8;
+}
+
+.portfolio-nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.portfolio-nav a:hover {
+    color: #EADCF8;
+}
+
+/* Home */
+.welcome-area {
+    background: linear-gradient(120deg, #8E72B7, #C3A6E8);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.welcome-area h1 {
+    font-size: 40px;
+}
+
+.welcome-area p {
+    font-size: 18px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background-color: #EADCF8;
+    color: #4b3869;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.explore-btn:hover {
+    background-color: white;
+}
+
+/* About */
+.about-area {
+    text-align: center;
+    padding: 50px 15%;
+    background-color: white;
+}
+
+.about-area p {
+    line-height: 1.8;
+}
+
+/* Services */
+.services-area {
+    padding: 50px 30px;
+    text-align: center;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    background-color: #F1E8FA;
+    padding: 25px;
+    width: 230px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    background-color: #E4D3F5;
+}
+
+/* Projects */
+.projects-area {
+    padding: 50px 30px;
+    text-align: center;
+    background-color: white;
+}
+
+.project-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    width: 270px;
+    background-color: #f4f6fc;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.project-card h3,
+.project-card p {
+    padding: 0 12px;
+}
+
+.project-card:hover {
+    transform: scale(1.04);
+}
+
+/* Testimonials */
+.reviews-area {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.review-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.review-card {
+    background-color: white;
+    padding: 20px;
+    width: 300px;
+    border-left: 5px solid #9B72CF;
+    border-radius: 8px;
+}
+
+/* Contact */
+.contact-area {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: white;
+}
+
+.contact-form {
+    width: 50%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.contact-form button {
+    background-color: #76549E;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: #A17BC4;
+}
+
+/* Footer */
+.portfolio-footer {
+    background-color: #4B3869;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.portfolio-footer a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+}
+
+.portfolio-footer a:hover {
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .portfolio-header {
+        flex-direction: column;
+    }
+
+    .portfolio-nav {
+        margin-top: 15px;
+    }
+
+    .service-container,
+    .project-container,
+    .review-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-form {
+        width: 90%;
+    }
+
+}
