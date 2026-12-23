@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Ordering System</title>
+
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: wheat;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: lightpink;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color:darkblue;
+        }
+
+        h2 {
+            color: rgb(12, 12, 91);
+        }
+
+        button {
+            background-color:darkblue;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #513779;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+        }
+
+        #result {
+            background: #f3efff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Yumora Meals</h1>
+
+    <h2>Available Food Menu</h2>
+
+    <div id="menu"></div>
+
+    <button onclick="placeOrder()">Place Order</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+
+let foodItems = [
+    {id: 101, name: "Veg Burger", price: 120, available: true},
+    {id: 102, name: "Pizza", price: 250, available: true},
+    {id: 103, name: "Pasta", price: 180, available: true},
+    {id: 104, name: "Sandwich", price: 90, available: false},
+    {id: 105, name: "French Fries", price: 150, available: true}
+];
+
+
+let price = 120;                 
+let customer = "isha";          
+let isMember = true;              
+let discount = null;               
+let address;                      
+let student = {name: "isha"};     
+let items = ["Pizza", "Pasta"];    
+
+
+let menuDiv = document.getElementById("menu");
+
+foodItems.forEach(function(item) {
+    menuDiv.innerHTML +=
+        "<p>ID: " + item.id +
+        " | " + item.name +
+        " | ₹" + item.price +
+        " | Available: " + item.available + "</p>";
+});
+
+
+let foodNames = foodItems.map(function(item) {
+    return item.name;
+});
+
+console.log("Food Names:", foodNames);
+
+
+let cheapFood = foodItems.filter(function(item) {
+    return item.price < 200;
+});
+
+console.log("Food below ₹200:", cheapFood);
+
+
+console.log("Available Food:");
+
+foodItems.forEach(function(item) {
+    if(item.available) {
+        console.log(item.name, item.price);
+    }
+});
+
+
+let totalMenuValue = foodItems.reduce(function(total, item) {
+    return total + item.price;
+}, 0);
+
+console.log("Total Menu Value:", totalMenuValue);
+
+
+function placeOrder() {
+
+  
+    let customerName = prompt("Enter your name:");
+
+    let itemId = Number(prompt("Enter Food Item ID:"));
+
+    let quantity = Number(prompt("Enter quantity:"));
+
+    if(!customerName || !Number.isInteger(quantity) || quantity <= 0) {
+        alert("Please enter valid details!");
+        return;
+    }
+
+   
+    let selectedFood = foodItems.find(function(item) {
+        return item.id === itemId;
+    });
+
+    if(!selectedFood) {
+        alert("Food item not found!");
+        return;
+    }
+
+    if(!selectedFood.available) {
+        alert("Sorry! This food item is unavailable.");
+        return;
+    }
+
+    console.log("Selected Food:", selectedFood);
+
+    //  confirm() method
+    let registered = confirm(
+        "Are you a registered member?"
+    );
+
+    // Arithmetic and assignment operators
+    let totalAmount = selectedFood.price * quantity;
+
+    let bill = totalAmount;
+    bill += 0;  // Assignment operator
+
+    //  Comparison and logical operators
+    let eligible = registered && totalAmount >= 500;
+
+    //  Ternary operator for discount
+    let discountRate = eligible ? 15 :
+                       totalAmount >= 500 ? 5 : 0;
+
+    let discountAmount = totalAmount * discountRate / 100;
+
+    let finalAmount = totalAmount - discountAmount;
+
+    
+    let summary =
+        "FOOD ORDER BILL\n\n" +
+        "Customer Name: " + customerName + "\n" +
+        "Food Item: " + selectedFood.name + "\n" +
+        "Quantity: " + quantity + "\n" +
+        "Price: ₹" + selectedFood.price + "\n" +
+        "Total Amount: ₹" + totalAmount + "\n" +
+        "Discount: " + discountRate + "%\n" +
+        "Discount Amount: ₹" + discountAmount.toFixed(2) + "\n" +
+        "Final Payable Amount: ₹" + finalAmount.toFixed(2);
+
+    alert(summary);
+
+    document.getElementById("result").innerHTML =
+        "<h2>Order Summary</h2>" +
+        "<p>Customer: " + customerName + "</p>" +
+        "<p>Food: " + selectedFood.name + "</p>" +
+        "<p>Quantity: " + quantity + "</p>" +
+        "<p>Total: ₹" + totalAmount + "</p>" +
+        "<p>Discount: ₹" + discountAmount.toFixed(2) + "</p>" +
+        "<h3>Final Bill: ₹" + finalAmount.toFixed(2) + "</h3>";
+
+    console.log(summary);
+}
+
+
+console.log("Total Menu Value:", totalMenuValue);
+console.log("All Food Names:", foodNames);
+console.log("Food Below ₹200:", cheapFood);
+
+</script>
+
+</body>
+</html>
